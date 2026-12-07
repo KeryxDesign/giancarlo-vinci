@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Vai al contenuto principale</a>
 
   <!-- 1. HEADER -->
   <header class="site-header">
@@ -33,18 +33,25 @@
       </a>
 
       <nav class="site-nav" aria-label="Navigazione principale">
-        <a href="#cosa-seguo">Cosa seguo</a>
-        <a href="#esperienza">Esperienza</a>
-        <a href="#contatti">Contatti</a>
+        <a href="#cosa-seguo" data-i18n="nav_services">Cosa seguo</a>
+        <a href="#esperienza" data-i18n="nav_experience">Esperienza</a>
+        <a href="#contatti" data-i18n="nav_contact">Contatti</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Lingua / Language">
+          <button type="button" class="lang-btn is-active" data-lang-set="it" aria-pressed="true">IT</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+
         <a class="btn btn-primary btn-sm" href="tel:+393355829408">
           <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 4H9L11 9L8.5 10.5C9.8 13.1 11.9 15.2 14.5 16.5L16 14L21 16V20C21 20.6 20.6 21 20 21C11.2 21 4 13.8 4 5C4 4.4 4.4 4 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
           </svg>
-          <span>Chiama</span>
+          <span data-i18n="nav_call">Chiama</span>
         </a>
+
         <button
           class="menu-toggle"
           type="button"
@@ -61,9 +68,9 @@
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navigazione mobile" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#cosa-seguo">Cosa seguo</a>
-        <a href="#esperienza">Esperienza</a>
-        <a href="#contatti">Contatti</a>
+        <a href="#cosa-seguo" data-i18n="nav_services">Cosa seguo</a>
+        <a href="#esperienza" data-i18n="nav_experience">Esperienza</a>
+        <a href="#contatti" data-i18n="nav_contact">Contatti</a>
       </div>
     </nav>
   </header>
@@ -77,18 +84,18 @@
           <div class="bento-card bento-hero-main">
             <div class="hero-accent-bar" aria-hidden="true"></div>
             <p class="eyebrow eyebrow-light">
-              <span class="nowrap">Automazione Industriale</span><span class="sep-dot sep-mobile-hide" aria-hidden="true">·</span>
-              <span class="eyebrow-row"><span class="nowrap">Motori</span><span class="sep-dot" aria-hidden="true">·</span><span class="nowrap">Drives</span><span class="sep-dot" aria-hidden="true">·</span><span class="nowrap">BS&nbsp;·&nbsp;BG&nbsp;·&nbsp;MN</span></span>
+              <span class="nowrap" data-i18n="hero_eyebrow_1">Automazione Industriale</span><span class="sep-dot sep-mobile-hide" aria-hidden="true">·</span>
+              <span class="eyebrow-row"><span class="nowrap" data-i18n="hero_eyebrow_2">Motori</span><span class="sep-dot" aria-hidden="true">·</span><span class="nowrap" data-i18n="hero_eyebrow_3">Drives</span><span class="sep-dot" aria-hidden="true">·</span><span class="nowrap">BS&nbsp;·&nbsp;BG&nbsp;·&nbsp;MN</span></span>
             </p>
-            <h1 class="hero-title">Motori, drives e automazione a pacchetto. Un solo referente sul campo, dal 1987</h1>
-            <p class="hero-subtitle">Seguo costruttori di macchine (OEM), quadristi, impiantisti ed End Users tra Brescia, Bergamo e Mantova, con esperienza verticale nella siderurgia e nell'industria produttiva.</p>
+            <h1 class="hero-title" data-i18n="hero_title">Motori, drives e automazione a pacchetto. Un solo referente sul campo, dal 1987</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Seguo costruttori di macchine (OEM), quadristi, impiantisti ed End Users tra Brescia, Bergamo e Mantova, con esperienza verticale nella siderurgia e nell'industria produttiva.</p>
 
             <div class="hero-cta-group">
               <a class="btn btn-primary" href="tel:+393355829408">
                 <svg class="btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 4H9L11 9L8.5 10.5C9.8 13.1 11.9 15.2 14.5 16.5L16 14L21 16V20C21 20.6 20.6 21 20 21C11.2 21 4 13.8 4 5C4 4.4 4.4 4 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
                 </svg>
-                <span>Chiama ora</span>
+                <span data-i18n="cta_call_now">Chiama ora</span>
                 <span class="btn-sub-mono">+39 335 5829408</span>
               </a>
               <a class="btn btn-ghost-light" href="giancarlo-vinci.vcf" download="giancarlo-vinci.vcf">
@@ -96,7 +103,7 @@
                   <path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
                   <path d="M4 17V20H20V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
                 </svg>
-                <span>Salva contatto (.vcf)</span>
+                <span data-i18n="cta_save_contact">Salva contatto (.vcf)</span>
               </a>
             </div>
 
@@ -124,7 +131,7 @@
             </div>
             <figcaption class="portrait-caption">
               <span class="nowrap">Giancarlo Vinci&nbsp;·</span>
-              <span>Perito Elettrotecnico, Agente ENASARCO</span>
+              <span data-i18n="portrait_role">Perito Elettrotecnico, Agente ENASARCO</span>
             </figcaption>
           </figure>
         </div>
@@ -144,8 +151,8 @@
                 </svg>
               </span>
             </div>
-            <p class="metric-value">Dal 1987</p>
-            <p class="metric-label">Quasi 40 anni sul campo nell'automazione industriale</p>
+            <p class="metric-value" data-i18n="metric_1_val">Dal 1987</p>
+            <p class="metric-label" data-i18n="metric_1_lbl">Quasi 40 anni sul campo nell'automazione industriale</p>
           </article>
 
           <article class="bento-card metric-card">
@@ -160,8 +167,8 @@
                 </svg>
               </span>
             </div>
-            <p class="metric-value"><span class="nowrap">OEM&nbsp;·&nbsp;Quadristi</span></p>
-            <p class="metric-label">Costruttori di macchine, impiantisti e siderurgia</p>
+            <p class="metric-value"><span class="nowrap" data-i18n="metric_2_val">OEM · Quadristi</span></p>
+            <p class="metric-label" data-i18n="metric_2_lbl">Costruttori di macchine, impiantisti e siderurgia</p>
           </article>
 
           <article class="bento-card metric-card">
@@ -175,7 +182,7 @@
               </span>
             </div>
             <p class="metric-value"><span class="nowrap">BS&nbsp;·&nbsp;BG&nbsp;·&nbsp;MN</span></p>
-            <p class="metric-label">Presidio diretto sul territorio, trasferte in Italia</p>
+            <p class="metric-label" data-i18n="metric_3_lbl">Presidio diretto sul territorio, trasferte in Italia</p>
           </article>
         </div>
       </div>
@@ -186,8 +193,8 @@
       <div class="container">
         <div class="section-header">
           <div class="section-accent-bar" aria-hidden="true"></div>
-          <h2 class="section-title">Cosa seguo</h2>
-          <p class="section-subtitle">Forniture a pacchetto e affiancamento diretto per chi progetta, cabla e fa girare gli impianti.</p>
+          <h2 class="section-title" data-i18n="sec_services_title">Cosa seguo</h2>
+          <p class="section-subtitle" data-i18n="sec_services_sub">Forniture a pacchetto e affiancamento diretto per chi progetta, cabla e fa girare gli impianti.</p>
         </div>
 
         <div class="bento-grid-2x2">
@@ -206,8 +213,8 @@
                 </svg>
               </span>
             </div>
-            <h3 class="service-title">Drives AC/DC e sistemi di azionamento</h3>
-            <p class="service-desc">Selezione e fornitura di inverter e azionamenti AC/DC per macchine, linee produttive e applicazioni siderurgiche.</p>
+            <h3 class="service-title" data-i18n="srv_1_title">Drives AC/DC e sistemi di azionamento</h3>
+            <p class="service-desc" data-i18n="srv_1_desc">Selezione e fornitura di inverter e azionamenti AC/DC per macchine, linee produttive e applicazioni siderurgiche.</p>
           </article>
 
           <!-- Modulo 02 -->
@@ -224,8 +231,8 @@
                 </svg>
               </span>
             </div>
-            <h3 class="service-title">Motori elettrici industriali AC/DC</h3>
-            <p class="service-desc">Motori elettrici industriali in corrente alternata e continua, abbinati agli azionamenti per rispondere alle condizioni reali di impianto.</p>
+            <h3 class="service-title" data-i18n="srv_2_title">Motori elettrici industriali AC/DC</h3>
+            <p class="service-desc" data-i18n="srv_2_desc">Motori elettrici industriali in corrente alternata e continua, abbinati agli azionamenti per rispondere alle condizioni reali di impianto.</p>
           </article>
 
           <!-- Modulo 03 -->
@@ -244,8 +251,8 @@
                 </svg>
               </span>
             </div>
-            <h3 class="service-title">PLC, Elettromeccanica e vendita a pacchetto</h3>
-            <p class="service-desc">Componentistica elettromeccanica, bassa tensione e PLC coordinati in un'unica fornitura, dal singolo quadro agli impianti industriali completi e alle commesse strutturate.</p>
+            <h3 class="service-title" data-i18n="srv_3_title">PLC, Elettromeccanica e vendita a pacchetto</h3>
+            <p class="service-desc" data-i18n="srv_3_desc">Componentistica elettromeccanica, bassa tensione e PLC coordinati in un'unica fornitura, dal singolo quadro agli impianti industriali completi e alle commesse strutturate.</p>
           </article>
 
           <!-- Modulo 04 -->
@@ -263,8 +270,8 @@
                 </svg>
               </span>
             </div>
-            <h3 class="service-title">Supporto tecnico-commerciale e post-vendita</h3>
-            <p class="service-desc">Visite tecnico-commerciali in azienda, preventivazione su misura e coordinamento diretto con i tecnici applicativi dei produttori, fino al post-vendita.</p>
+            <h3 class="service-title" data-i18n="srv_4_title">Supporto tecnico-commerciale e post-vendita</h3>
+            <p class="service-desc" data-i18n="srv_4_desc">Visite tecnico-commerciali in azienda, preventivazione su misura e coordinamento diretto con i tecnici applicativi dei produttori, fino al post-vendita.</p>
           </article>
         </div>
       </div>
@@ -275,42 +282,42 @@
       <div class="container">
         <div class="section-header">
           <div class="section-accent-bar" aria-hidden="true"></div>
-          <h2 class="section-title">Esperienza e Mandati</h2>
+          <h2 class="section-title" data-i18n="sec_exp_title">Esperienza e Mandati</h2>
         </div>
 
         <div class="bento-experience">
           <!-- Colonna sinistra: Mandati attuali -->
           <div class="timeline-stack">
-            <p class="experience-group-label">Mandati attuali</p>
+            <p class="experience-group-label" data-i18n="exp_current_label">Mandati attuali</p>
 
             <article class="bento-card timeline-card">
               <div class="timeline-meta">
-                <span class="timeline-date">2023 - oggi</span>
+                <span class="timeline-date" data-i18n="exp_1_date">2023 - oggi</span>
               </div>
               <h3 class="timeline-title">Barcella Elettroforniture SpA (BS, BG, MN)</h3>
-              <p class="timeline-desc">Referente commerciale di area per la BU Automazione: vendita di materiale elettrico, motori e drives con marchi Siemens, Schneider e Danfoss.</p>
+              <p class="timeline-desc" data-i18n="exp_1_desc">Referente commerciale di area per la BU Automazione: vendita di materiale elettrico, motori e drives con marchi Siemens, Schneider e Danfoss.</p>
             </article>
 
             <article class="bento-card timeline-card">
               <div class="timeline-meta">
-                <span class="timeline-date">2021 - oggi</span>
+                <span class="timeline-date" data-i18n="exp_2_date">2021 - oggi</span>
               </div>
-              <h3 class="timeline-title">Motori industriali WEG - WAT (BS, BG, MN)</h3>
-              <p class="timeline-desc">Promozione e vendita a pacchetto di motori elettrici AC industriali e sistemi di azionamento, con focus su siderurgia e stabilimenti produttivi.</p>
+              <h3 class="timeline-title" data-i18n="exp_2_title">Motori industriali WEG - WAT (BS, BG, MN)</h3>
+              <p class="timeline-desc" data-i18n="exp_2_desc">Promozione e vendita a pacchetto di motori elettrici AC industriali e sistemi di azionamento, con focus su siderurgia e stabilimenti produttivi.</p>
             </article>
           </div>
 
           <!-- Colonna destra: Percorso precedente -->
           <aside class="experience-aside" aria-label="Percorso professionale precedente">
-            <p class="experience-group-label">Percorso precedente</p>
+            <p class="experience-group-label" data-i18n="exp_prev_label">Percorso precedente</p>
 
             <article class="bento-card bento-card-dark qualifications-card">
               <div class="hero-accent-bar" aria-hidden="true"></div>
               <div class="timeline-meta">
                 <span class="timeline-date timeline-date-light">1987 - 2021</span>
               </div>
-              <h3 class="qualifications-title">Tecnoelle, Agenzia ABB SpA (BS, MN)</h3>
-              <p class="qualifications-desc">35 anni sul portafoglio ABB (Media e Bassa Tensione, Elettromeccanica, Drives e Motori) per OEM, quadristi, installatori ed End Users, in collaborazione con FOR.EL (ABB Value Provider).</p>
+              <h3 class="qualifications-title" data-i18n="exp_3_title">Tecnoelle, Agenzia ABB SpA (BS, MN)</h3>
+              <p class="qualifications-desc" data-i18n="exp_3_desc">35 anni sul portafoglio ABB (Media e Bassa Tensione, Elettromeccanica, Drives e Motori) per OEM, quadristi, installatori ed End Users, in collaborazione con FOR.EL (ABB Value Provider).</p>
             </article>
           </aside>
         </div>
@@ -323,15 +330,15 @@
         <div class="bento-contact-card">
           <div class="contact-lead">
             <div class="hero-accent-bar" aria-hidden="true"></div>
-            <h2 class="contact-title">Contatti diretti</h2>
-            <p class="contact-subtitle">Per richieste tecniche, preventivi a pacchetto o un incontro in azienda.</p>
+            <h2 class="contact-title" data-i18n="sec_contact_title">Contatti diretti</h2>
+            <p class="contact-subtitle" data-i18n="sec_contact_sub">Per richieste tecniche, preventivi a pacchetto o un incontro in azienda.</p>
 
             <div class="contact-cta-group">
               <a class="btn btn-primary" href="tel:+393355829408">
                 <svg class="btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 4H9L11 9L8.5 10.5C9.8 13.1 11.9 15.2 14.5 16.5L16 14L21 16V20C21 20.6 20.6 21 20 21C11.2 21 4 13.8 4 5C4 4.4 4.4 4 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
                 </svg>
-                <span>Chiama ora</span>
+                <span data-i18n="cta_call_now">Chiama ora</span>
               </a>
               <a class="btn btn-ghost-light" href="https://wa.me/393355829408" target="_blank" rel="noopener noreferrer">
                 <svg class="btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -344,7 +351,7 @@
                   <path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
                   <path d="M4 17V20H20V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
                 </svg>
-                <span>Salva in rubrica (.vcf)</span>
+                <span data-i18n="cta_save_addressbook">Salva in rubrica (.vcf)</span>
               </a>
             </div>
           </div>
@@ -356,7 +363,7 @@
                   <svg class="contact-label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 4H9L11 9L8.5 10.5C9.8 13.1 11.9 15.2 14.5 16.5L16 14L21 16V20C21 20.6 20.6 21 20 21C11.2 21 4 13.8 4 5C4 4.4 4.4 4 5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
                   </svg>
-                  <span>Telefono</span>
+                  <span data-i18n="contact_phone_lbl">Telefono</span>
                 </dt>
                 <dd class="contact-value-row">
                   <a class="contact-link" href="tel:+393355829408">+39 335 5829408</a>
@@ -370,7 +377,7 @@
                       <rect x="9" y="9" width="11" height="11" stroke="currentColor" stroke-width="1.5"/>
                       <path d="M15 9V4H4V15H9" stroke="currentColor" stroke-width="1.5"/>
                     </svg>
-                    <span class="copy-label">Copia</span>
+                    <span class="copy-label" data-i18n="btn_copy">Copia</span>
                   </button>
                 </dd>
               </div>
@@ -395,7 +402,7 @@
                       <rect x="9" y="9" width="11" height="11" stroke="currentColor" stroke-width="1.5"/>
                       <path d="M15 9V4H4V15H9" stroke="currentColor" stroke-width="1.5"/>
                     </svg>
-                    <span class="copy-label">Copia</span>
+                    <span class="copy-label" data-i18n="btn_copy">Copia</span>
                   </button>
                 </dd>
               </div>
@@ -406,9 +413,9 @@
                     <path d="M12 21C12 21 19 14.8 19 9.5C19 5.6 15.9 2.5 12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.5"/>
                     <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
                   </svg>
-                  <span>Base operativa</span>
+                  <span data-i18n="contact_base_lbl">Base operativa</span>
                 </dt>
-                <dd class="contact-text">Brescia (BS)</dd>
+                <dd class="contact-text" data-i18n="contact_base_val">Brescia (BS)</dd>
               </div>
 
               <div class="contact-item">
@@ -417,9 +424,9 @@
                     <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
                     <polygon points="15.5,8.5 13.3,13.3 8.5,15.5 10.7,10.7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
                   </svg>
-                  <span>Zona operativa</span>
+                  <span data-i18n="contact_area_lbl">Zona operativa</span>
                 </dt>
-                <dd class="contact-text">Brescia, Bergamo, Mantova e trasferte nazionali</dd>
+                <dd class="contact-text" data-i18n="contact_area_val">Brescia, Bergamo, Mantova e trasferte nazionali</dd>
               </div>
             </dl>
           </div>
@@ -434,11 +441,11 @@
       <p class="footer-identity">
         <span class="nowrap">Giancarlo Vinci</span>
         <span class="sep-dot sep-mobile-hide" aria-hidden="true">·</span>
-        <span class="nowrap">Agente di Commercio iscritto ENASARCO</span>
+        <span class="nowrap" data-i18n="footer_role">Agente di Commercio iscritto ENASARCO</span>
         <span class="sep-dot sep-mobile-hide" aria-hidden="true">·</span>
-        <span class="nowrap">Brescia (BS)</span>
+        <span class="nowrap" data-i18n="footer_city">Brescia (BS)</span>
       </p>
-      <p class="footer-disclaimer">
+      <p class="footer-disclaimer" data-i18n="footer_disclaimer">
         I marchi citati sono di proprietà dei rispettivi titolari e sono riportati per indicare i mandati attuali e il percorso professionale.
       </p>
     </div>

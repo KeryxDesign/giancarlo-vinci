@@ -5,8 +5,8 @@
 
 :root {
   /* Palette 60-30-10 */
-  --bg-tech: #EAECEF;
-  --bg-soft: #F4F5F7;
+  --bg-tech: #DDE2EA;
+  --bg-soft: #EEF1F6;
   --surface-white: #FFFFFF;
   --surface-dark: #111317;
   --surface-dark-2: #181C22;
@@ -21,13 +21,14 @@
   --accent-hover: #B50312;
   --accent-on-dark: #FF2A3B;
 
-  /* Sfumature industriali calibrate */
-  --grad-section-tech: linear-gradient(180deg, #EEF0F4 0%, #E4E7ED 100%);
-  --grad-card-light: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
-  --grad-card-soft: linear-gradient(160deg, #F6F7F9 0%, #ECEFF3 100%);
+  /* Sfumature industriali calibrate (alternanza netta tra sezioni) */
+  --grad-section-hero: linear-gradient(180deg, #E5E9F0 0%, #D9DFE8 100%);
+  --grad-section-tech: linear-gradient(180deg, #DFE4EC 0%, #D1D8E3 100%);
+  --grad-card-light: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  --grad-card-soft: linear-gradient(160deg, #F1F4F8 0%, #E5E9F1 100%);
   --grad-btn-primary: linear-gradient(135deg, #E30613 0%, #B8030F 100%);
   --grad-btn-primary-hover: linear-gradient(135deg, #C80410 0%, #99020C 100%);
-  --shadow-card: 0 2px 10px rgba(17, 19, 23, 0.04);
+  --shadow-card: 0 3px 14px rgba(17, 19, 23, 0.06);
 
   /* Tipografia */
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -192,7 +193,62 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  min-height: 36px;
+  background-color: var(--bg-soft);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-btn {
+  padding: 4px 5px;
+  background: transparent;
+  border: none;
+  color: var(--ink-secondary);
+  border-radius: 3px;
+  line-height: 1;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  color: var(--accent);
+  background-color: var(--surface-white);
+}
+
+.lang-sep {
+  color: #9AA1AE;
+  user-select: none;
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 0.96875rem;
+    gap: 8px;
+  }
+
+  .header-actions .btn-sm {
+    padding: 8px 11px;
+    font-size: 0.875rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .menu-toggle {
@@ -318,7 +374,7 @@ button {
 .section-hero {
   padding-block: 20px 44px;
   background-color: var(--bg-tech);
-  background-image: var(--grad-section-tech);
+  background-image: var(--grad-section-hero);
 }
 
 .section-surface-white {
