@@ -1,0 +1,1185 @@
+/* ==========================================================================
+   Giancarlo Vinci | Bento Industriale B2B (estetica svizzera / ABB)
+   Mobile-first, WCAG AA+, zero doppie delimitazioni, zero testi grigi su scuro
+   ========================================================================== */
+
+:root {
+  /* Palette 60-30-10 */
+  --bg-tech: #EAECEF;
+  --bg-soft: #F4F5F7;
+  --surface-white: #FFFFFF;
+  --surface-dark: #111317;
+  --surface-dark-2: #181C22;
+
+  /* Inchiostri ad alto contrasto */
+  --ink: #111317;
+  --ink-secondary: #343B46;
+  --ink-on-dark: #FFFFFF;
+
+  /* Accento rosso industriale ABB */
+  --accent: #D90416;
+  --accent-hover: #B50312;
+  --accent-on-dark: #FF2A3B;
+
+  /* Sfumature industriali calibrate */
+  --grad-section-tech: linear-gradient(180deg, #EEF0F4 0%, #E4E7ED 100%);
+  --grad-card-light: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+  --grad-card-soft: linear-gradient(160deg, #F6F7F9 0%, #ECEFF3 100%);
+  --grad-btn-primary: linear-gradient(135deg, #E30613 0%, #B8030F 100%);
+  --grad-btn-primary-hover: linear-gradient(135deg, #C80410 0%, #99020C 100%);
+  --shadow-card: 0 2px 10px rgba(17, 19, 23, 0.04);
+
+  /* Tipografia */
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Struttura Bento */
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --container-max: 1160px;
+  --gutter: 16px;
+  --header-h: 60px;
+}
+
+/* Reset essenziale */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--bg-tech);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, p, ul, dl, dd, figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Focus accessibile */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bento-hero-main :focus-visible,
+.bento-card-dark :focus-visible,
+.bento-contact-card :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--ink-on-dark);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--surface-dark);
+  color: var(--ink-on-dark);
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+/* ==========================================================================
+   1. HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface-white);
+  box-shadow: 0 1px 0 rgba(17, 19, 23, 0.08);
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 20px;
+  background: var(--grad-btn-primary);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding-block: 6px;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #C8CDD6;
+  border-radius: var(--radius-btn);
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.mobile-nav {
+  background-color: var(--surface-white);
+  box-shadow: 0 8px 20px rgba(17, 19, 23, 0.08);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px 18px;
+}
+
+.mobile-nav-inner a {
+  padding-block: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mobile-nav-inner a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   BOTTONI (nessun bordo sui bottoni pieni; bordo solo sui ghost trasparenti)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-btn);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 0.9375rem;
+  gap: 7px;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  background-image: var(--grad-btn-primary);
+  color: var(--ink-on-dark);
+  border: none;
+  box-shadow: 0 2px 8px rgba(184, 3, 15, 0.24);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  background-image: var(--grad-btn-primary-hover);
+  box-shadow: 0 4px 12px rgba(184, 3, 15, 0.32);
+}
+
+.btn-sub-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--ink-on-dark);
+  border: 1px solid #FFFFFF;
+}
+
+.btn-ghost-light:hover {
+  background-color: var(--ink-on-dark);
+  color: var(--surface-dark);
+}
+
+/* ==========================================================================
+   SEZIONI E SUPERFICI (alternanza netta senza linee orizzontali)
+   ========================================================================== */
+.section {
+  padding-block: 48px;
+}
+
+.section-hero {
+  padding-block: 20px 44px;
+  background-color: var(--bg-tech);
+  background-image: var(--grad-section-tech);
+}
+
+.section-surface-white {
+  background-color: var(--surface-white);
+}
+
+.section-surface-tech {
+  background-color: var(--bg-tech);
+  background-image: var(--grad-section-tech);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.section-accent-bar,
+.hero-accent-bar {
+  width: 32px;
+  height: 3px;
+  border-radius: 1px;
+  margin-bottom: 16px;
+}
+
+.section-accent-bar {
+  background-color: var(--accent);
+}
+
+.hero-accent-bar {
+  background-color: var(--accent-on-dark);
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-subtitle {
+  margin-top: 12px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Card base Bento (stacco per superficie + sfumatura leggera, zero doppia delimitazione) */
+.bento-card {
+  background-color: var(--surface-white);
+  background-image: var(--grad-card-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.bento-card-soft {
+  background-color: var(--bg-soft);
+  background-image: var(--grad-card-soft);
+}
+
+/* Moduli scuri industriali (sfumatura acciaio/grafite + micro-griglia tecnica, zero glow AI) */
+.bento-card-dark,
+.bento-hero-main,
+.bento-contact-card {
+  background-color: var(--surface-dark);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(150deg, #1E2430 0%, #12151C 58%, #0B0D12 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  color: var(--ink-on-dark);
+  box-shadow: 0 4px 18px rgba(15, 18, 24, 0.14);
+}
+
+/* ==========================================================================
+   2. HERO BENTO
+   ========================================================================== */
+.bento-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+.bento-hero-main {
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eyebrow-light {
+  color: var(--ink-on-dark);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink-on-dark);
+}
+
+.hero-subtitle {
+  margin-top: 16px;
+  font-size: 1.09375rem;
+  line-height: 1.55;
+  color: var(--ink-on-dark);
+  max-width: 58ch;
+}
+
+.hero-cta-group {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-cta-group .btn {
+  width: 100%;
+}
+
+.hero-direct-mail {
+  margin-top: 16px;
+}
+
+.direct-link-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  padding-block: 4px;
+}
+
+.direct-link-text {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.direct-link-light:hover .direct-link-text {
+  text-decoration-thickness: 2px;
+}
+
+.inline-icon {
+  flex-shrink: 0;
+  color: var(--accent-on-dark);
+}
+
+/* Blocco ritratto reale */
+.bento-hero-portrait {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  overflow: hidden;
+  background-color: #DCDFE4;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.portrait-caption {
+  padding: 14px 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--grad-card-light);
+}
+
+/* 3 tessere numeriche Bento */
+.bento-metrics {
+  margin-top: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+.metric-card {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric-bar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: var(--accent);
+  border-radius: 1px;
+}
+
+.metric-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.metric-label {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   3. COSA SEGUO (Foto panoramica + Griglia Bento 2x2)
+   ========================================================================== */
+.bento-photo-banner {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--gutter);
+  aspect-ratio: 16 / 9;
+  background-color: var(--surface-dark);
+  background-image: none;
+}
+
+.bento-photo-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 18, 24, 0.42) 0%, rgba(15, 18, 24, 0) 38%);
+  pointer-events: none;
+}
+
+.bento-photo-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.bento-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+.service-card {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.module-code {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.service-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.tech-icon {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.service-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.service-desc {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   4. ESPERIENZA E MANDATI
+   ========================================================================== */
+.bento-experience {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.timeline-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.timeline-card {
+  padding: 24px 22px;
+}
+
+.timeline-meta {
+  margin-bottom: 8px;
+}
+
+.timeline-date {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.timeline-title {
+  font-size: 1.21875rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.timeline-desc {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.experience-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.qualifications-card {
+  padding: 26px 24px;
+}
+
+.qualifications-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-on-dark);
+  margin-bottom: 18px;
+}
+
+.qualifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qualifications-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-on-dark);
+}
+
+.qual-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent-on-dark);
+}
+
+.bento-photo-aside {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface-dark);
+  background-image: none;
+}
+
+.bento-photo-aside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 18, 24, 0.32) 0%, rgba(15, 18, 24, 0) 34%);
+  pointer-events: none;
+}
+
+.bento-photo-aside img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.brands-card {
+  padding: 22px 24px;
+}
+
+.brands-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.brands-grid li {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   5. CONTATTI DIRETTI (Biglietto da visita operativo ad alto impatto)
+   ========================================================================== */
+.bento-contact-card {
+  border-radius: var(--radius-card);
+  padding: 28px 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.contact-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-on-dark);
+}
+
+.contact-subtitle {
+  margin-top: 12px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-on-dark);
+  max-width: 44ch;
+}
+
+.contact-cta-group {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-cta-group .btn {
+  width: 100%;
+}
+
+.contact-details {
+  background-color: var(--surface-dark-2);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: var(--radius-card);
+  padding: 22px 20px;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+}
+
+.contact-label-icon {
+  flex-shrink: 0;
+  color: var(--accent-on-dark);
+}
+
+.contact-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.contact-link {
+  font-size: 0.96875rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.contact-text {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-on-dark);
+}
+
+.contact-sede {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sep-dot {
+  margin-inline: 6px;
+}
+
+.sep-mobile-hide {
+  display: none;
+}
+
+.eyebrow-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.qual-languages {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  background-color: transparent;
+  border: 1px solid #FFFFFF;
+  border-radius: var(--radius-btn);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-icon {
+  flex-shrink: 0;
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied {
+  background-color: var(--ink-on-dark);
+  color: var(--surface-dark);
+}
+
+/* ==========================================================================
+   6. FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--surface-dark);
+  background-image: linear-gradient(180deg, #13161D 0%, #0D1015 100%);
+  color: var(--ink-on-dark);
+  padding-block: 32px 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink-on-dark);
+}
+
+.footer-disclaimer {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-on-dark);
+  max-width: 92ch;
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --gutter: 18px;
+  }
+
+  .container {
+    padding-inline: 28px;
+  }
+
+  .site-nav {
+    display: flex;
+  }
+
+  .sep-mobile-hide {
+    display: inline;
+  }
+
+  .contact-sede,
+  .footer-identity {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  .contact-link {
+    font-size: 1.0625rem;
+  }
+
+  .menu-toggle,
+  .mobile-nav {
+    display: none;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-hero {
+    padding-block: 24px 56px;
+  }
+
+  .bento-hero-main {
+    padding: 36px 34px;
+  }
+
+  .hero-title {
+    font-size: 2.375rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15625rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-cta-group .btn {
+    width: auto;
+  }
+
+  .bento-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bento-photo-banner {
+    aspect-ratio: 21 / 8.5;
+  }
+
+  .bento-grid-2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-title,
+  .contact-title {
+    font-size: 2.25rem;
+  }
+
+  .section-subtitle,
+  .contact-subtitle {
+    font-size: 1.1875rem;
+  }
+
+  .bento-contact-card {
+    padding: 40px 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .contact-cta-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .contact-cta-group .btn {
+    width: auto;
+  }
+
+  .contact-details {
+    padding: 28px 26px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE: DESKTOP (>= 1024px, ottimizzato per 1280x800 above the fold)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 76px;
+  }
+
+  .section-hero {
+    padding-block: 24px 64px;
+  }
+
+  .bento-hero {
+    grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .bento-hero-main {
+    padding: 40px 42px;
+  }
+
+  .hero-title {
+    font-size: 2.6875rem;
+    line-height: 1.1;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15625rem;
+    margin-top: 16px;
+  }
+
+  .hero-cta-group {
+    margin-top: 26px;
+  }
+
+  .portrait-frame {
+    aspect-ratio: auto;
+    flex: 1 1 auto;
+    min-height: 360px;
+    max-height: 410px;
+  }
+
+  .metric-card {
+    padding: 22px 26px;
+  }
+
+  .metric-value {
+    font-size: 1.9375rem;
+  }
+
+  .bento-photo-banner {
+    aspect-ratio: 24 / 8.8;
+  }
+
+  .service-card {
+    padding: 32px 30px;
+  }
+
+  .service-title {
+    font-size: 1.3125rem;
+  }
+
+  .bento-experience {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .timeline-card {
+    padding: 28px 30px;
+  }
+
+  .qualifications-card {
+    padding: 30px 28px;
+  }
+
+  .bento-photo-aside {
+    aspect-ratio: 16 / 10.5;
+  }
+
+  .brands-card {
+    padding: 24px 28px;
+  }
+
+  .bento-contact-card {
+    padding: 48px 46px;
+    gap: 44px;
+  }
+
+  .section-title,
+  .contact-title {
+    font-size: 2.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
