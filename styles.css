@@ -706,12 +706,33 @@ button {
   padding: 26px 24px;
 }
 
+.experience-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  margin-bottom: -4px;
+}
+
+.timeline-date-light {
+  color: var(--accent-on-dark);
+}
+
+.qualifications-desc {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-on-dark);
+}
+
 .qualifications-title {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink-on-dark);
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .qualifications-list {
