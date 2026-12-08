@@ -231,6 +231,51 @@
     });
   });
 
+  /* --- Subtle engineered scroll reveal --- */
+  (function initScrollReveal() {
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+    var targets = document.querySelectorAll(
+      '.section-header, .service-card, .timeline-card, .qualifications-card, .bento-contact-card, .metric-card'
+    );
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('js-reveal-init');
+
+    var groups = [
+      document.querySelectorAll('.bento-metrics .metric-card'),
+      document.querySelectorAll('.bento-grid-2x2 .service-card'),
+      document.querySelectorAll('.timeline-stack .timeline-card')
+    ];
+
+    groups.forEach(function (nodeList) {
+      nodeList.forEach(function (el, idx) {
+        el.style.setProperty('--reveal-delay', String(idx * 70) + 'ms');
+      });
+    });
+
+    targets.forEach(function (el) {
+      el.setAttribute('data-reveal', '');
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+
   /* --- Copy to Clipboard utility --- */
   var copyButtons = document.querySelectorAll('[data-copy]');
 

@@ -386,6 +386,128 @@ button {
   background-image: var(--grad-section-tech);
 }
 
+.section-surface-dark {
+  background-color: #0E1117;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(160deg, #161B25 0%, #0E1117 58%, #0A0C11 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  color: var(--ink-on-dark);
+}
+
+.section-surface-dark .section-accent-bar {
+  background-color: var(--accent-on-dark);
+}
+
+.section-surface-dark .section-title,
+.section-surface-dark .section-subtitle {
+  color: var(--ink-on-dark);
+}
+
+.section-surface-dark .service-card {
+  background-color: #171C26;
+  background-image: linear-gradient(155deg, #1D2330 0%, #141922 100%);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+}
+
+.section-surface-dark .module-code {
+  color: var(--accent-on-dark);
+}
+
+.section-surface-dark .service-icon-box,
+.section-surface-dark .service-title,
+.section-surface-dark .service-desc {
+  color: var(--ink-on-dark);
+}
+
+.section-contact-band {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-contact-band .bento-contact-card {
+  background-color: #161B25;
+  background-image: linear-gradient(155deg, #1C222F 0%, #131720 100%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* ==========================================================================
+   ANIMAZIONI SOBRIE (ingegneristiche, rispettose di prefers-reduced-motion)
+   ========================================================================== */
+.metric-card,
+.service-card,
+.timeline-card,
+.qualifications-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.metric-bar {
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .metric-card:hover,
+  .service-card:hover,
+  .timeline-card:hover,
+  .qualifications-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(15, 18, 24, 0.12);
+  }
+
+  .section-surface-dark .service-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .metric-card:hover .metric-bar {
+    width: 44px;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.js-reveal-init [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-reveal-init [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-reveal-init .section-accent-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.js-reveal-init .is-visible .section-accent-bar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal-init [data-reveal],
+  .js-reveal-init .section-accent-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .metric-card,
+  .service-card,
+  .timeline-card,
+  .qualifications-card,
+  .metric-bar,
+  .btn {
+    transition: none !important;
+  }
+}
+
 .section-header {
   max-width: 680px;
   margin-bottom: 28px;
